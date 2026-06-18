@@ -1,0 +1,62 @@
+---
+description: Flutter architecture, folder layout, and coding standards for FunFunHome
+globs: lib/**/*.dart
+alwaysApply: false
+---
+
+# Flutter Mobile Standards
+
+## Folder Layout
+
+```
+lib/
+  app/theme/          # AppColors, AppSpacing, AppTextStyles, AppTheme
+  core/widgets/       # Shared brutalist primitives
+  features/<feature>/
+    data/             # Mock data, models, asset path constants
+    presentation/
+      screens/        # One screen per file
+      widgets/        # Feature-specific composed widgets
+  main.dart
+```
+
+## Screen Rules
+
+- Wrap dashboard-style screens in `MobileLayoutShell(maxWidth: 400)`.
+- Use `Scaffold` + `SafeArea(bottom: false)` + `Column` for pinned headers (avoid `SliverPersistentHeader` with fixed extents unless height is computed).
+- Stack FAB and bottom nav over scroll content; reserve bottom padding (~152px) in scroll views.
+
+## Widget Modularity
+
+Extract before exceeding ~120 lines in a screen file:
+
+- Section headers + lists → `RoomiesList`, `ChoresSection`
+- Cards → `ChoreCard`, `HousemateCard`, `HouseDebtCard`, `RulesCard`
+- Modals → `showSkipRequestModal()` + dedicated widget file
+
+## State
+
+- `StatefulWidget` is acceptable for local UI state (active tab, modal visibility).
+- Promote to Riverpod when backend/API integration arrives; not required for mock UI phase.
+
+## Theme
+
+- `ThemeData(useMaterial3: false)` — disable Material elevation/splash defaults.
+- `splashFactory: NoSplash.splashFactory` to avoid soft Material ripples on brutalist surfaces.
+
+## Assets
+
+- Declare folders in `pubspec.yaml` under `flutter.assets`.
+- Centralize paths in `DashboardAssets` or feature-level asset constants.
+- Prefer SVG for Open Peeps; use `Image.asset` only for raster exports.
+
+## Naming
+
+- PascalCase widgets matching Stitch component intent: `NeoBottomNav`, `ChoreCard`, `ConsensusHousemateCard`.
+- Mock data classes: `MockDashboardData`, `MockSkipRequestData`.
+
+## Avoid
+
+- `Card`, `ElevatedButton`, `OutlinedButton` for primary UI.
+- `BoxShadow(blurRadius: > 0)` or `Colors.black.withOpacity()` for shadows.
+- Full-width layouts on web without `MobileLayoutShell`.

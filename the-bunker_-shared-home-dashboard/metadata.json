@@ -1,0 +1,6 @@
+{
+  "name": "The Bunker: Shared Home Dashboard",
+  "description": "A high-contrast Neo-Brutalist shared household dashboard featuring chores consensus tracking, points leaderboards, debt summary, and house bylaws.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>House Dashboard - Skip Request</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=DM+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#c0eaeb",
+                        "on-surface": "#1a1c19",
+                        "outline-variant": "#cac8aa",
+                        "on-tertiary-container": "#507878",
+                        "on-background": "#1a1c19",
+                        "inverse-primary": "#cdcd00",
+                        "on-secondary-fixed-variant": "#474747",
+                        "pure-white": "#FFFFFF",
+                        "surface-container-highest": "#e3e3de",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#646464",
+                        "on-tertiary-fixed-variant": "#244d4e",
+                        "tertiary-fixed-dim": "#a4cece",
+                        "on-secondary-fixed": "#1b1b1b",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#3d6565",
+                        "surface-bright": "#fafaf5",
+                        "outline": "#79785f",
+                        "surface": "#fafaf5",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#5e5e5e",
+                        "ink": "#000000",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#494900",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#1d1d00",
+                        "electric-yellow": "#FFFF00",
+                        "on-primary-container": "#757500",
+                        "surface-dim": "#dadad5",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e3e3de",
+                        "secondary-fixed": "#e2e2e2",
+                        "surface-container": "#eeeee9",
+                        "primary-container": "#ffff00",
+                        "on-surface-variant": "#484831",
+                        "surface-container-low": "#f4f4ef",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2f312e",
+                        "secondary-container": "#e2e2e2",
+                        "primary": "#626200",
+                        "paper": "#F5F5F0",
+                        "on-tertiary-fixed": "#002020",
+                        "primary-fixed": "#eaea00",
+                        "surface-tint": "#626200",
+                        "tertiary-container": "#d4ffff",
+                        "background": "#fafaf5",
+                        "inverse-on-surface": "#f1f1ec",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "primary-fixed-dim": "#cdcd00",
+                        "surface-container-high": "#e8e8e3",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "border-width": "3px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "shadow-offset": "6px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Space Mono"],
+                        "body-lg": ["DM Sans"],
+                        "headline-md": ["Space Mono"],
+                        "display-lg-mobile": ["Space Mono"],
+                        "label-sm": ["Space Mono"],
+                        "display-lg": ["Space Mono"],
+                        "label-bold": ["Space Mono"],
+                        "body-md": ["DM Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "1.1", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-bold": ["14px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .neo-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .neo-shadow-lg {
+            box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+        }
+        .active-press:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+        }
+        .active-press-lg:active {
+            transform: translate(8px, 8px);
+            box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+        }
+        body {
+            background-color: #F5F5F0;
+            cursor: crosshair;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen font-body-md text-on-background">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center px-margin-mobile py-base w-full bg-paper border-b-[3px] border-ink shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sticky top-0 z-40">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 border-[3px] border-ink bg-electric-yellow flex items-center justify-center neo-shadow">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+</div>
+<h1 class="font-headline-md text-headline-md uppercase text-ink">HOUSE DASHBOARD</h1>
+</div>
+<div class="px-4 py-1 border-[3px] border-ink bg-white font-label-bold text-label-bold neo-shadow">
+            1250 PTS
+        </div>
+</header>
+<!-- Main Content Canvas (Modal Context) -->
+<main class="relative min-h-[calc(100vh-160px)] flex items-center justify-center p-gutter">
+<!-- Blurred Background Content (Simulating current app state) -->
+<div class="w-full max-w-4xl opacity-20 pointer-events-none select-none">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="h-64 border-[3px] border-ink bg-white neo-shadow"></div>
+<div class="h-64 border-[3px] border-ink bg-white neo-shadow"></div>
+</div>
+</div>
+<!-- Multi-Approval Skip Request Modal Overlay -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 backdrop-blur-sm p-4">
+<section class="bg-paper border-[3px] border-ink w-full max-w-2xl neo-shadow-lg flex flex-col">
+<!-- Modal Header -->
+<div class="p-gutter border-b-[3px] border-ink bg-white">
+<div class="flex justify-between items-start mb-2">
+<h2 class="font-headline-lg text-headline-lg uppercase text-ink leading-tight">
+                            Skip Request: Clean Bathroom
+                        </h2>
+<button class="w-10 h-10 border-[3px] border-ink flex items-center justify-center hover:bg-error active-press">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<p class="font-headline-md text-headline-md text-secondary uppercase">
+                        Cost: 500 Points. <span class="text-ink">Awaiting housemate consensus.</span>
+</p>
+</div>
+<!-- Status Grid -->
+<div class="p-gutter bg-white/50">
+<h3 class="font-label-bold text-label-bold uppercase mb-6 text-ink">Current Consensus</h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter">
+<!-- Housemate 1: Approved -->
+<div class="flex flex-col items-center p-4 border-[3px] border-ink bg-white neo-shadow">
+<div class="relative mb-4">
+<img alt="Housemate" class="w-20 h-20 border-[3px] border-ink rounded-full bg-tertiary-fixed object-cover" data-alt="A minimalist hand-drawn black and white character portrait of a cheerful housemate with short curly hair wearing a simple hoodie. The illustration is clean with thick ink-style outlines, set against a solid pastel background, maintaining a bold neo-brutalist comic aesthetic." src="https://lh3.googleusercontent.com/aida/AP1WRLshiYUIbE_yOxhCbdmuWAgiGrbpDemR70MFeg-FyNM0MHKqsJyeUU6qS4mrDjkXqQ5ZVvrlO7-0hBIgzM9ZoWHl5mMQKtpWmzkQFXmWpInY59oCQ0syTLMFU2b8URB-M9KzQbjoqvmVl_9HMkzEjSmvhrFv8_lbhLw8fJntxvT4-u4zJ9kB9wN60RrGPRvOWkXAm78oLE5kyhSR9g5pb_O2Q3zZ__E7WnETsk_A3dQtffNkxS-mEN3FTg"/>
+<div class="absolute -bottom-1 -right-1 bg-white border-[2px] border-ink px-2 py-0.5 font-label-bold text-[10px] text-primary uppercase neo-shadow">
+                                    YOU
+                                </div>
+</div>
+<span class="font-headline-md text-headline-md uppercase text-ink mb-1">ALEX</span>
+<div class="flex items-center gap-1 text-[#008000] font-label-bold uppercase">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                Approved
+                            </div>
+</div>
+<!-- Housemate 2: Pending -->
+<div class="flex flex-col items-center p-4 border-[3px] border-ink bg-white neo-shadow">
+<div class="mb-4">
+<img alt="Housemate" class="w-20 h-20 border-[3px] border-ink rounded-full bg-secondary-fixed object-cover" data-alt="A clean line-art illustration of a housemate with long hair and glasses, rendered in a striking black and white comic book style. The character has a neutral, waiting expression, fitting a neo-brutalist design palette with high-contrast structural borders and a tactile paper-like texture." src="https://lh3.googleusercontent.com/aida/AP1WRLt294o8qPDi8hTsdtijWv8lryA72gAS44ovHbODe35vwGoGLaLFjQ7CfLjMDjqhQRlvIyX5rHLLwQicuT_7Pfqr1FFb2UuRwO0kulEYiFSJ9Z69a8gEvH4wMJtTesn-Qt_uSouKHpk6b_XXB3fplNVuJZYz_NtqRiL1DEaoAxlLF8ot3bBFScnBc_RVp_-Cb1lBC_WABSgaTnSojBHgiPCvlSqp0d7kmXYXtFmTHcEIxzWDex7zUuzlOA"/>
+</div>
+<span class="font-headline-md text-headline-md uppercase text-ink mb-1">JORDAN</span>
+<div class="flex items-center gap-1 text-[#B8860B] font-label-bold uppercase">
+<span class="material-symbols-outlined text-sm" data-weight="fill" style="font-variation-settings: 'FILL' 1;">schedule</span>
+                                Pending
+                            </div>
+</div>
+<!-- Housemate 3: Denied -->
+<div class="flex flex-col items-center p-4 border-[3px] border-ink bg-white neo-shadow">
+<div class="mb-4">
+<img alt="Housemate" class="w-20 h-20 border-[3px] border-ink rounded-full bg-error-container object-cover" data-alt="An expressive black and white hand-drawn character of a housemate with a beanie and a focused look, following the Open Peeps illustration style. The image uses thick black ink strokes and is set against a vibrant yellow background fragment to provide high contrast within a modern UI layout." src="https://lh3.googleusercontent.com/aida/AP1WRLuG_OEL0msEaXg9YB-UFOogja_DHFkIUquHInnEkvfQYmqqo4amtbA_khqtWFtcxpy3vFXU4OkIqhH5yyH8GYVTU2wfOoQIA8vNUNmEegrVtTuna-T4yQRVxfWgU33gpsW5TmOt7BE36hZRYfP0h0uZAIiaIrzZ_c6I0lyB-MvC_0xS8Dghyv0SNAJ4MB2MmP4ZK4ySl548GCqBsPJxoHGh3h6EWm-1jOhKxtQejT7E-cirDpiMUCPPDA"/>
+</div>
+<span class="font-headline-md text-headline-md uppercase text-ink mb-1">SAM</span>
+<div class="flex items-center gap-1 text-error font-label-bold uppercase">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">cancel</span>
+                                Denied
+                            </div>
+</div>
+</div>
+</div>
+<!-- Action Area -->
+<div class="p-gutter border-t-[3px] border-ink bg-paper flex flex-col gap-4">
+<button class="w-full bg-electric-yellow py-6 border-[3px] border-ink neo-shadow-lg active-press-lg group">
+<div class="flex flex-col items-center justify-center transition-transform group-hover:scale-105">
+<span class="font-headline-lg text-headline-lg uppercase text-ink">Approve &amp; Take 166 Pts</span>
+<span class="font-label-bold text-label-bold text-on-primary-container opacity-70">Split reward with other housemates</span>
+</div>
+</button>
+<button class="w-full bg-white py-4 border-[3px] border-ink neo-shadow active-press flex items-center justify-center gap-2 hover:bg-error/10">
+<span class="material-symbols-outlined text-ink" data-icon="gavel">gavel</span>
+<span class="font-headline-md text-headline-md uppercase text-ink">Deny Skip</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 w-full h-20 bg-paper border-t-[3px] border-ink flex justify-around items-center px-base z-50">
+<a class="flex flex-col items-center justify-center text-secondary px-2 py-1 transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-bold text-label-bold uppercase">DASHBOARD</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-electric-yellow text-ink border-[2px] border-ink rounded-lg px-2 py-1 neo-shadow" href="#">
+<span class="material-symbols-outlined" data-icon="checklist">checklist</span>
+<span class="font-label-bold text-label-bold uppercase">CHORES</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary px-2 py-1 transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-bold text-label-bold uppercase">WALLET</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary px-2 py-1 transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span class="font-label-bold text-label-bold uppercase">RULES</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for the "Denied" state shake
+        document.querySelectorAll('.border-ink').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                if(card.innerText.includes('Denied')) {
+                    card.classList.add('animate-pulse');
+                    setTimeout(() => card.classList.remove('animate-pulse'), 500);
+                }
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,44 @@
+---
+description: Core product context and standards for The Bunker (FunFunHome) chore-swap app
+alwaysApply: true
+---
+
+# FunFunHome — The Bunker
+
+Neo-Brutalist household chore-swap app.
+
+## Source of truth
+
+**React app** → `the-bunker_-shared-home-dashboard/` (types, data, handlers, UI).  
+**Backend** → `backend/` (Supabase scaffold).  
+**Flutter** → `lib/` mirrors React; do not invent new product behavior.  
+See `docs/SOURCE_OF_TRUTH.md`.
+
+Legacy Stitch exports in `stitch_chore_swap_neo_brutalist_app/`.
+
+## Product Priorities
+
+- **Pixel-faithful Neo-Brutalism**: thick ink borders, hard offset shadows, no Material soft elevation.
+- **Mobile-first layout**: constrain main UI to ~400px via `MobileLayoutShell`; use 16px horizontal margins.
+- **Modular widgets**: screens compose reusable brutalist components; never monolithic screen files.
+- **Reference-faithful Neo-Brutalism**: match `the-bunker_-shared-home-dashboard` layout and tokens.
+
+## Documentation (read before implementing)
+
+- `docs/ARCHITECTURE.md` — folder structure, features, core widgets.
+- `docs/DESIGN_SYSTEM.md` — tokens, brutalist rules, component catalog.
+- `docs/PAGES.md` — screen inventory and Stitch mapping.
+- `docs/SOURCE_OF_TRUTH.md` — React owns product; change order.
+- `backend/README.md` — Supabase backend scaffold & phases.
+- `backend/DATA_MODEL.md` — React types → SQL mapping.
+- `docs/MOBILE_APP.md` — Flutter conventions for this repo.
+- `docs/DEV_WORKFLOW.md` — Stitch → Flutter workflow and checklist.
+- `stitch_chore_swap_neo_brutalist_app/graphic_narrative_system/DESIGN.md` — original Stitch design tokens.
+
+## Non-Negotiables
+
+- Never use `BoxShadow` with blur or transparent shadows.
+- Never use default Material card/button styling for main UI surfaces.
+- Never hardcode hex colors in widgets; use `AppColors` / `AppSpacing` / `AppTextStyles`.
+- Never stretch dashboard content full-width on desktop/web without `MobileLayoutShell`.
+- New screens must reuse existing brutalist primitives before creating one-offs.

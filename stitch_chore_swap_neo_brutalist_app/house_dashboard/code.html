@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>House Dashboard - The Bunker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#c0eaeb",
+                    "on-surface": "#1a1c19",
+                    "outline-variant": "#cac8aa",
+                    "on-tertiary-container": "#507878",
+                    "on-background": "#1a1c19",
+                    "inverse-primary": "#cdcd00",
+                    "on-secondary-fixed-variant": "#474747",
+                    "pure-white": "#FFFFFF",
+                    "surface-container-highest": "#e3e3de",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#646464",
+                    "on-tertiary-fixed-variant": "#244d4e",
+                    "tertiary-fixed-dim": "#a4cece",
+                    "on-secondary-fixed": "#1b1b1b",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#3d6565",
+                    "surface-bright": "#fafaf5",
+                    "outline": "#79785f",
+                    "surface": "#fafaf5",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#5e5e5e",
+                    "ink": "#000000",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#494900",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#1d1d00",
+                    "electric-yellow": "#FFFF00",
+                    "on-primary-container": "#757500",
+                    "surface-dim": "#dadad5",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e3e3de",
+                    "secondary-fixed": "#e2e2e2",
+                    "surface-container": "#eeeee9",
+                    "primary-container": "#ffff00",
+                    "on-surface-variant": "#484831",
+                    "surface-container-low": "#f4f4ef",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#2f312e",
+                    "secondary-container": "#e2e2e2",
+                    "primary": "#626200",
+                    "paper": "#F5F5F0",
+                    "on-tertiary-fixed": "#002020",
+                    "primary-fixed": "#eaea00",
+                    "surface-tint": "#626200",
+                    "tertiary-container": "#d4ffff",
+                    "background": "#fafaf5",
+                    "inverse-on-surface": "#f1f1ec",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "primary-fixed-dim": "#cdcd00",
+                    "surface-container-high": "#e8e8e3",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "40px",
+                    "border-width": "3px",
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "shadow-offset": "6px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Space Mono"],
+                    "body-lg": ["DM Sans"],
+                    "headline-md": ["Space Mono"],
+                    "display-lg-mobile": ["Space Mono"],
+                    "label-sm": ["Space Mono"],
+                    "display-lg": ["Space Mono"],
+                    "label-bold": ["Space Mono"],
+                    "body-md": ["DM Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.1", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-bold": ["14px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F5F5F0;
+            color: #000000;
+        }
+        .neo-shadow {
+            box-shadow: 4px 4px 0px 0px #000000;
+        }
+        .neo-shadow-lg {
+            box-shadow: 8px 8px 0px 0px #000000;
+        }
+        .active-press:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px #000000;
+        }
+        .active-press-lg:active {
+            transform: translate(8px, 8px);
+            box-shadow: 0px 0px 0px 0px #000000;
+        }
+        ::-webkit-scrollbar {
+            height: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #000000;
+            border-radius: 0;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md pb-32">
+<!-- Top Bar Component -->
+<header class="flex justify-between items-center px-margin-mobile py-base w-full bg-paper border-b-[3px] border-ink shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 border-[3px] border-ink bg-electric-yellow flex items-center justify-center">
+<span class="material-symbols-outlined text-ink" style="font-variation-settings: 'FILL' 1;">home</span>
+</div>
+<h1 class="font-headline-md text-headline-md uppercase text-ink">THE BUNKER</h1>
+</div>
+<div class="bg-electric-yellow border-[3px] border-ink px-4 py-1 neo-shadow font-label-bold text-label-bold text-ink flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">account_balance_wallet</span>
+            1,500 PTS
+        </div>
+</header>
+<main class="px-margin-mobile md:px-margin-desktop py-gutter space-y-12 max-w-5xl mx-auto">
+<!-- Roomies Section -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-lg text-headline-lg uppercase border-b-[6px] border-electric-yellow inline-block">ROOMIES</h2>
+<button class="font-label-bold text-label-bold uppercase text-secondary flex items-center gap-1 hover:text-ink transition-colors">
+                    View All <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="flex overflow-x-auto pb-6 gap-6 snap-x no-scrollbar">
+<!-- Roomie 1 -->
+<div class="flex-shrink-0 w-40 snap-start group cursor-pointer">
+<div class="w-40 h-48 bg-pure-white border-[3px] border-ink neo-shadow transition-all group-hover:bg-electric-yellow active-press flex flex-col items-center justify-center p-4">
+<img alt="Peep 1" class="w-24 h-24 mb-4 grayscale" data-alt="A hand-drawn black and white flat vector illustration of a person with short hair and glasses, rendered in the minimalist Open Peeps style. The character has a cheerful expression and is centered against a clean white background. The aesthetic is raw, illustrative, and comic-book inspired with clean black ink lines." src="https://lh3.googleusercontent.com/aida/AP1WRLsCy_EoeWcH-dQOHZrrkSxu7jYHhwwY9TEynz4HOQsoEnK__otFQ5izdas-wFfViYDioyXamgRk7DsEn8dsZCzTzBPORtUOoyihfHyGm6lGAvSmdrNYJFqyy2-lLc286zRG6J7smIqE0tt5onN0uGFPn77J4XBBzSm1nC-6jBVJgg3KN6NzDTKlPO-977CGozYGLOKN8VZLvQFTGWqveySUfyYxEBK8NKKg2tHslg1lV2IpY1wU_SylOQ"/>
+<div class="text-center">
+<p class="font-headline-md text-[18px] uppercase leading-tight">ALEX</p>
+<p class="font-label-bold text-label-bold text-secondary">850 PTS</p>
+</div>
+</div>
+</div>
+<!-- Roomie 2 -->
+<div class="flex-shrink-0 w-40 snap-start group cursor-pointer">
+<div class="w-40 h-48 bg-pure-white border-[3px] border-ink neo-shadow transition-all group-hover:bg-electric-yellow active-press flex flex-col items-center justify-center p-4">
+<img alt="Peep 2" class="w-24 h-24 mb-4 grayscale" data-alt="A stylized black and white hand-drawn character illustration in the Open Peeps style, featuring a person with long flowing hair and a warm smile. The artwork uses bold, consistent black strokes and a flat graphic approach. The character is posed naturally, conveying a friendly and approachable personality within a neo-brutalist digital context." src="https://lh3.googleusercontent.com/aida/AP1WRLvIhnOLQbvXQ6FLC6JOjeCgZkQc6k4n_VxU8bWEp-zWVu8YYFK1p1TSHWWpjh3zq0HWDwHL1S0g_Hvg146bn3f18HwA_lzpKeaXIR11O2HJw7tVL8YxOKkSiuzURW0fRmQADXTBkiY_IjHgFJWXrQJdDqvWomwy3_fXceagCKPSsI8ky21MKIczJdzU8ZgTx_tMHLDFy9fZKDUMlZUKdf4tbR1RQ6zAoHuOb7gxEvMa9sFsPgOp7yM8FQ"/>
+<div class="text-center">
+<p class="font-headline-md text-[18px] uppercase leading-tight">JORDAN</p>
+<p class="font-label-bold text-label-bold text-secondary">1.2K PTS</p>
+</div>
+</div>
+</div>
+<!-- Roomie 3 -->
+<div class="flex-shrink-0 w-40 snap-start group cursor-pointer">
+<div class="w-40 h-48 bg-pure-white border-[3px] border-ink neo-shadow transition-all group-hover:bg-electric-yellow active-press flex flex-col items-center justify-center p-4">
+<img alt="Peep 3" class="w-24 h-24 mb-4 grayscale" data-alt="A minimalist line art illustration of a person with a beanie and a small beard, created in the distinctive Open Peeps hand-drawn style. The visual is entirely black and white, emphasizing raw ink outlines and flat depth. The character has a thoughtful look, perfect for a modern, grit-infused creative dashboard layout." src="https://lh3.googleusercontent.com/aida/AP1WRLsswy9Ij03hjHifh0gvFFINRZjnc0OwQQC5b2-tft9zfO9gDfL_ridc1rpANETyIoWcs-ELMQP-KJTIbmuVHzZpPRhU6NiK8ds11Z8vcosTJMSRkPNJK4k4QENDCU1s2F3sN7berlKr92vK_n5h3vYKZJKpffy0-Xjjg_BuwLZvskBDKZK6r7v7TtdlK2w4rePYGqFsvRQyJfj8hNV80QGhRu9HB_q_SgPmomD5g-13STz3-5SGmI24Hg"/>
+<div class="text-center">
+<p class="font-headline-md text-[18px] uppercase leading-tight">CASEY</p>
+<p class="font-label-bold text-label-bold text-secondary">420 PTS</p>
+</div>
+</div>
+</div>
+<!-- Add New -->
+<div class="flex-shrink-0 w-40 snap-start">
+<div class="w-40 h-48 bg-paper border-[3px] border-ink border-dashed flex flex-col items-center justify-center p-4 group cursor-pointer hover:border-solid transition-all">
+<div class="w-12 h-12 rounded-full border-[2px] border-ink flex items-center justify-center mb-2 group-hover:bg-electric-yellow transition-colors">
+<span class="material-symbols-outlined text-ink">add</span>
+</div>
+<p class="font-label-bold text-label-bold uppercase text-secondary">Invite</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Today's Chores Section -->
+<section>
+<div class="flex items-center gap-4 mb-8">
+<h2 class="font-headline-lg text-headline-lg uppercase">TODAY'S CHORES</h2>
+<div class="h-[3px] flex-grow bg-ink"></div>
+<div class="bg-ink text-pure-white px-3 py-1 font-label-bold text-label-bold uppercase">2 ACTIVE</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Chore Card 1 -->
+<div class="bg-pure-white border-[3px] border-ink p-6 neo-shadow relative group">
+<div class="flex justify-between items-start mb-6">
+<div class="space-y-1">
+<div class="flex items-center gap-2 text-secondary font-label-bold text-sm uppercase">
+<span class="material-symbols-outlined text-base">schedule</span> Due in 4h
+                            </div>
+<h3 class="font-headline-md text-headline-md uppercase leading-tight">CLEAN THE BATHROOM</h3>
+</div>
+<div class="w-14 h-14 border-[3px] border-ink overflow-hidden bg-surface-container">
+<img alt="Assigned" class="w-full h-full object-cover grayscale" data-alt="A portrait of a hand-drawn character in the Open Peeps style, specifically Jordan, framed within a square border. The illustration is black and white line art with high contrast. The character appears ready to work, fitting the context of a task management dashboard with a neo-brutalist comic book aesthetic." src="https://lh3.googleusercontent.com/aida/AP1WRLvK2gOZltJJmBmXB6W8_C1yCZTvR6UxWGNi56Z-1_vNhCcMKHXmcoKWMqXqj0P1jAUNWjyGiNxiWBYMDYSq0kT_4gQcaJBmJgea0ohfXn3hoKoiJ-2R2HSi34w4-L9k3IMOtTiqrt07mUYYQ0jakfAwkoJBN44uSuusckTZunJNL4Kj7-BPXF_cAmiGc4hyYl692fGfpOFk0SeeZnFSkSvCBVK95t3PtIau6kOKR-WP84isvNJYI5IwQg"/>
+</div>
+</div>
+<div class="space-y-4">
+<p class="text-secondary font-body-md">Assigned to <span class="font-bold text-ink">ALEX</span>. Reward: 150 PTS.</p>
+<button class="w-full bg-electric-yellow border-[3px] border-ink py-4 font-headline-md text-[18px] uppercase neo-shadow active-press-lg flex items-center justify-center gap-3">
+                            SKIP TASK <span class="text-[14px] font-label-bold text-secondary">(COSTS 500 PTS)</span>
+</button>
+</div>
+<div class="absolute -top-3 -right-3 bg-ink text-pure-white px-2 py-1 transform rotate-12 font-label-bold text-xs">PRIORITY</div>
+</div>
+<!-- Chore Card 2 -->
+<div class="bg-pure-white border-[3px] border-ink p-6 neo-shadow group">
+<div class="flex justify-between items-start mb-6">
+<div class="space-y-1">
+<div class="flex items-center gap-2 text-secondary font-label-bold text-sm uppercase">
+<span class="material-symbols-outlined text-base">shopping_cart</span> Weekly Run
+                            </div>
+<h3 class="font-headline-md text-headline-md uppercase leading-tight">BUY GROCERIES</h3>
+</div>
+<div class="w-14 h-14 border-[3px] border-ink overflow-hidden bg-surface-container">
+<img alt="Assigned" class="w-full h-full object-cover grayscale" data-alt="An illustrative avatar of a persona from the Open Peeps collection, showing a person with a friendly demeanor in classic black ink line art. The character is featured as the assignee for a household chore within a high-contrast, structural user interface, emphasizing a tactile and raw printed-matter feel." src="https://lh3.googleusercontent.com/aida/AP1WRLv5-ntytvSQ8XX8orC8Qqxu_yxXLcIl_bARJo_mFuLU3PX_BrAJKq9pphIFZm0I5-ylh0gS0cpI0hwuwTI3kL1hYsLs42AwzG2V2IPGbP09d7QMlPHfS-AXCVZSYJjppJ4TlpDbZCxrQf-MyDja7K6IgJR-eHNI4BUbJBwgNTPGrD4eALxhdZo1g3Vbl9FJLVxzDh0B7b69eh_ow-70a_mv14sq43d2nx_p75UMU2us7eXe-tE-m_uhTg"/>
+</div>
+</div>
+<div class="space-y-4">
+<p class="text-secondary font-body-md">Assigned to <span class="font-bold text-ink">JORDAN</span>. Reward: 200 PTS.</p>
+<button class="w-full bg-electric-yellow border-[3px] border-ink py-4 font-headline-md text-[18px] uppercase neo-shadow active-press-lg">
+                            COMPLETE TASK
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Bento Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 bg-ink text-pure-white p-8 border-[3px] border-ink neo-shadow">
+<div class="flex justify-between items-end h-full">
+<div class="space-y-2">
+<h4 class="font-headline-md text-headline-md uppercase text-electric-yellow">HOUSE DEBT</h4>
+<p class="font-display-lg text-display-lg-mobile md:text-display-lg leading-none">$1,240.00</p>
+<p class="font-body-md opacity-70">Total outstanding shared bills this month.</p>
+</div>
+<button class="bg-pure-white text-ink px-6 py-2 border-[3px] border-ink font-label-bold text-label-bold uppercase active-press">PAY ALL</button>
+</div>
+</div>
+<div class="bg-primary-container border-[3px] border-ink p-8 neo-shadow flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-5xl mb-4" style="font-variation-settings: 'FILL' 1;">gavel</span>
+<h4 class="font-headline-md text-headline-md uppercase">RULES</h4>
+<p class="font-label-bold text-label-bold text-secondary uppercase">12 Active Bylaws</p>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Component -->
+<nav class="fixed bottom-0 left-0 w-full h-20 bg-paper border-t-[3px] border-ink flex justify-around items-center px-base z-50">
+<!-- Dashboard (Active) -->
+<a class="flex flex-col items-center justify-center bg-electric-yellow text-ink border-[2px] border-ink rounded-lg px-6 py-1 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-bold text-[10px] md:text-label-bold uppercase">DASHBOARD</span>
+</a>
+<!-- Ledger -->
+<a class="flex flex-col items-center justify-center text-secondary hover:text-ink px-6 py-1 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-bold text-[10px] md:text-label-bold uppercase">LEDGER</span>
+</a>
+<!-- Settings -->
+<a class="flex flex-col items-center justify-center text-secondary hover:text-ink px-6 py-1 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-[10px] md:text-label-bold uppercase">SETTINGS</span>
+</a>
+</nav>
+<!-- FAB -->
+<button class="fixed right-6 bottom-24 w-16 h-16 bg-electric-yellow border-[3px] border-ink rounded-full neo-shadow flex items-center justify-center active-press-lg z-40">
+<span class="material-symbols-outlined text-3xl font-bold">add</span>
+</button>
+<script>
+        // Simple micro-interaction for task completion
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                // The active-press classes handle CSS transitions
+            });
+        });
+
+        // Add visual interest with a small random rotation to cards
+        // Not strictly requested but fits the "Brutalist Comic" vibe
+        const cards = document.querySelectorAll('.neo-shadow');
+        cards.forEach((card, index) => {
+            const rot = (index % 2 === 0 ? 0.5 : -0.5);
+            // card.style.transform = `rotate(${rot}deg)`;
+        });
+    </script>
+</body></html>

@@ -1,0 +1,9 @@
+-- Demo seed stub — Phase 2
+-- Source of truth: the-bunker_-shared-home-dashboard/src/data.ts
+--
+-- Run after migrations:
+--   supabase db reset   (local)
+--   or paste into SQL Editor (cloud)
+--
+-- TODO: INSERT households, members, chores, skip_requests,
+--       skip_consensus_votes, ledger_bills, bylaws

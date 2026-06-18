@@ -1,0 +1,79 @@
+---
+description: Neo-Brutalist design tokens and component rules from Stitch Graphic Narrative System
+globs: lib/**/*.dart
+alwaysApply: false
+---
+
+# Neo-Brutalist Design System
+
+Visual direction: **Graphic Narrative System** — comic-book print, ink strokes, electric yellow accents, Open Peeps avatars.
+
+## Colors (`lib/app/theme/app_colors.dart`)
+
+| Token | Usage |
+| --- | --- |
+| `paper` | Scaffold / canvas background |
+| `ink` | Borders, shadows, primary text |
+| `electricYellow` | Primary actions, active nav, highlights |
+| `pureWhite` | Card interiors, inverse text backgrounds |
+| `secondary` | Meta labels, inactive nav, captions |
+| `primaryContainer` | Rules card, yellow surfaces |
+| `error` / `approved` / `pending` | Consensus vote states |
+
+Never use raw `Color(0x...)` in feature widgets.
+
+## Typography
+
+- **Space Mono** (700): headlines, labels, buttons — always UPPERCASE for structural text.
+- **DM Sans** (400): body copy, assignment descriptions.
+- Use `AppTextStyles.*`; do not invent ad-hoc `TextStyle` in screens.
+
+## Spacing & Borders (`AppSpacing`)
+
+- `base` 8, `gutter` 24, `marginMobile` 16, `borderWidth` 3
+- `shadowOffset` 4 (cards), `shadowOffsetLg` 8 (primary buttons, modals)
+- Internal card padding: minimum 24 (`gutter`)
+
+## Brutalist Decoration (required pattern)
+
+```dart
+BoxDecoration(
+  color: AppColors.pureWhite,
+  border: Border.all(color: AppColors.ink, width: AppSpacing.borderWidth),
+  boxShadow: const [
+    BoxShadow(
+      color: AppColors.ink,
+      offset: Offset(AppSpacing.shadowOffset, AppSpacing.shadowOffset),
+      blurRadius: 0,
+    ),
+  ],
+)
+```
+
+Use `BrutalDecoration`, `BrutalContainer`, or `BrutalPressable` — do not reimplement inline.
+
+## Press State
+
+On tap: translate by shadow offset AND remove shadow (`BrutalPressable` handles this).
+
+## Shapes
+
+- **0px radius** on containers, buttons, inputs.
+- Rounding allowed only for: FAB, circular avatars, invite "+" circle.
+
+## Reuse Before Building
+
+| Need | Widget |
+| --- | --- |
+| Static box | `BrutalContainer` |
+| Tappable box | `BrutalPressable` |
+| Yellow CTA | `PrimaryBrutalButton` / `StackedPrimaryBrutalButton` |
+| White CTA | `SecondaryBrutalButton` / `IconSecondaryBrutalButton` |
+| Mobile column | `MobileLayoutShell` |
+| Bottom nav + FAB | `NeoBottomNav`, `NeoFab` |
+
+## Imagery
+
+- Open Peeps SVGs via `flutter_svg` in `assets/images/peeps/`.
+- Apply grayscale `ColorFiltered` matrix on avatars unless full-color is specified.
+- Use `HousemateAvatar` / `HousemateAvatarThumbnail` — do not inline `SvgPicture`.

@@ -1,0 +1,54 @@
+---
+description: Rules for translating Stitch HTML exports into Flutter widgets
+globs: stitch_chore_swap_neo_brutalist_app/**,lib/**/*.dart
+alwaysApply: false
+---
+
+# Stitch → Flutter Translation
+
+Reference root: `stitch_chore_swap_neo_brutalist_app/`
+
+| Stitch export | Flutter screen / widget |
+| --- | --- |
+| `house_dashboard/code.html` | `HouseDashboardScreen` + dashboard widgets |
+| `skip_request_modal/code.html` | `showSkipRequestModal()` + skip_request widgets |
+| `graphic_narrative_system/DESIGN.md` | `docs/DESIGN_SYSTEM.md` + `lib/app/theme/` |
+
+## Translation Workflow
+
+1. Read `code.html` **and** `screen.png` in the same folder.
+2. Map Tailwind classes to tokens in `DESIGN.md` (colors, font sizes, spacing).
+3. Build reusable widgets first, then compose the screen.
+4. Wire assets from `assets/` — replace Stitch CDN URLs with local `Image.asset` / `SvgPicture.asset`.
+5. Update `docs/PAGES.md` when adding a new screen.
+
+## Class → Flutter Mapping
+
+| Stitch pattern | Flutter |
+| --- | --- |
+| `border-[3px] border-ink` | `Border.all(color: AppColors.ink, width: 3)` |
+| `neo-shadow` | `offset: Offset(4, 4), blurRadius: 0` |
+| `neo-shadow-lg` | `offset: Offset(8, 8), blurRadius: 0` |
+| `active-press` / `active-press-lg` | `BrutalPressable` press translate |
+| `font-headline-lg` | `AppTextStyles.headlineLg` |
+| `font-body-md` | `AppTextStyles.bodyMd` |
+| `font-label-bold` | `AppTextStyles.labelBold` |
+| `px-margin-mobile` | `EdgeInsets.symmetric(horizontal: 16)` |
+| `gap-gutter` | `SizedBox` / separator width 24 |
+| `bg-paper` | `AppColors.paper` |
+| `bg-electric-yellow` | `AppColors.electricYellow` |
+
+## Layout Fidelity Checklist
+
+- [ ] Section header typography + accent (yellow underline, ink divider, badge)
+- [ ] Horizontal scroll lists use fixed card dimensions
+- [ ] Chore card grid: meta row → title → assignment → button
+- [ ] Overlapping badges use `Stack(clipBehavior: Clip.none)` + `Transform.rotate`
+- [ ] Modal: backdrop blur + `maxWidth` constraint + `neo-shadow-lg`
+- [ ] Bottom nav active tab: yellow box with 2px border
+
+## Do Not Port Literally
+
+- Tailwind `hover:` states → use `BrutalPressable` press, not MouseRegion hover on mobile.
+- Stitch CDN image URLs → local assets only.
+- `sticky` HTML header → Flutter `Column` pinned header or `SafeArea` top bar.
